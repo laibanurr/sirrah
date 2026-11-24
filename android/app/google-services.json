@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "927880326679",
+    "project_id": "sirrah-e6d79",
+    "storage_bucket": "sirrah-e6d79.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:927880326679:android:58ee1f9b771c2d9cdb3652",
+        "android_client_info": {
+          "package_name": "com.sirrah.sirrah"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7gkJoy-ugX6p_3wPVZve1xXxbZlj6u98"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
