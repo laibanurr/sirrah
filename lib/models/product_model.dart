@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-
 class MeasurementModel {
   final int chest;
   final int length;
@@ -26,7 +25,6 @@ class MeasurementModel {
     this.depth = 0,
   });
 
-  
   factory MeasurementModel.fromMap(Map<String, dynamic> map) {
     return MeasurementModel(
       chest: map['chest'] ?? 0,
@@ -42,7 +40,6 @@ class MeasurementModel {
     );
   }
 
-  
   Map<String, dynamic> toMap() {
     return {
       'chest': chest,
@@ -59,13 +56,13 @@ class MeasurementModel {
   }
 }
 
-
 class ProductModel {
   final String id;
   final String title;
   final String description;
   final int price;
   final String category;
+  final String condition;
   final List<String> images;
   final bool isSoldOut;
   final bool isComingSoon;
@@ -83,21 +80,21 @@ class ProductModel {
     required this.isComingSoon,
     required this.createdAt,
     required this.measurements,
+    required this.condition,
   });
 
-  
   factory ProductModel.fromFirestore(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>;
-    
-    
+
     final Timestamp timestamp = data['createdAt'] as Timestamp;
-    
+
     return ProductModel(
       id: doc.id,
       title: data['title'] ?? '',
       description: data['description'] ?? '',
       price: data['price'] ?? 0,
       category: data['category'] ?? '',
+      condition: data['condition'] ?? '',
       images: List<String>.from(data['images'] ?? []),
       isSoldOut: data['isSoldOut'] ?? false,
       isComingSoon: data['isComingSoon'] ?? false,
@@ -106,13 +103,13 @@ class ProductModel {
     );
   }
 
-  
   Map<String, dynamic> toFirestore() {
     return {
       'title': title,
       'description': description,
       'price': price,
       'category': category,
+      'condition': condition,
       'images': images,
       'isSoldOut': isSoldOut,
       'isComingSoon': isComingSoon,
