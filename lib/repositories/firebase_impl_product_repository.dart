@@ -2,9 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:sirrah/models/product_model.dart';
 import 'package:sirrah/repositories/product_repository.dart';
 
-class FirebaseImplProductRepository implements ProductRepository {
+class FirebaseProductRepository implements ProductRepository {
   final FirebaseFirestore _firestore;
-  FirebaseImplProductRepository({FirebaseFirestore? firestore})
+  FirebaseProductRepository({FirebaseFirestore? firestore})
     : _firestore = firestore ?? FirebaseFirestore.instance;
   CollectionReference<Map<String, dynamic>> get _productCollection =>
       _firestore.collection('products');
@@ -21,7 +21,7 @@ class FirebaseImplProductRepository implements ProductRepository {
   @override
   Stream<List<ProductModel>> watchLiveCatalog() {
     return _productCollection
-        .orderBy('created At', descending: true)
+        .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
@@ -34,7 +34,7 @@ class FirebaseImplProductRepository implements ProductRepository {
   Stream<List<ProductModel>> watchProductByCategory(String category) {
     return _productCollection
         .where('category', isEqualTo: category)
-        .orderBy('created At', descending: true)
+        .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
