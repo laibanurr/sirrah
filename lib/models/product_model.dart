@@ -26,17 +26,18 @@ class MeasurementModel {
   });
 
   factory MeasurementModel.fromMap(Map<String, dynamic> map) {
+    int toInt(dynamic val) => (val is num) ? val.toInt() : 0;
     return MeasurementModel(
-      chest: map['chest'] ?? 0,
-      length: map['length'] ?? 0,
-      shoulder: map['shoulder'] ?? 0,
-      sleeves: map['sleeves'] ?? 0,
-      waist: map['waist'] ?? 0,
-      inseam: map['inseam'] ?? 0,
-      hips: map['hips'] ?? 0,
-      height: map['height'] ?? 0,
-      width: map['width'] ?? 0,
-      depth: map['depth'] ?? 0,
+      chest: toInt(map['chest']),
+      length: toInt(map['length']),
+      shoulder: toInt(map['shoulder']),
+      sleeves: toInt(map['sleeves']),
+      waist: toInt(map['waist']),
+      inseam: toInt(map['inseam']),
+      hips: toInt(map['hips']),
+      height: toInt(map['height']),
+      width: toInt(map['width']),
+      depth: toInt(map['depth']),
     );
   }
 
@@ -60,8 +61,9 @@ class ProductModel {
   final String id;
   final String title;
   final String description;
-  final int price;
   final String category;
+  final int price;
+  final int originalPrice;
   final String condition;
   final List<String> images;
   final bool isSoldOut;
@@ -73,33 +75,40 @@ class ProductModel {
     required this.id,
     required this.title,
     required this.description,
-    required this.price,
     required this.category,
+    required this.price,
+    required this.originalPrice,
+    required this.condition,
     required this.images,
     required this.isSoldOut,
     required this.isComingSoon,
     required this.createdAt,
     required this.measurements,
-    required this.condition,
   });
 
-  factory ProductModel.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
-
-    final Timestamp timestamp = data['createdAt'] as Timestamp;
-
+  factory ProductModel.fromFirestore(
+    Map<String, dynamic> data,
+    String documentId,
+  ) {
     return ProductModel(
-      id: doc.id,
+      id: documentId,
       title: data['title'] ?? '',
       description: data['description'] ?? '',
-      price: data['price'] ?? 0,
       category: data['category'] ?? '',
-      condition: data['condition'] ?? '',
+      price: (data['price'] is num) ? (data['price'] as num).toInt() : 0,
+      originalPrice: (data['originalPrice'] is num)
+          ? (data['originalPrice'] as num).toInt()
+          : 0,
+      condition: data['condition'] ?? '10/10',
       images: List<String>.from(data['images'] ?? []),
       isSoldOut: data['isSoldOut'] ?? false,
       isComingSoon: data['isComingSoon'] ?? false,
-      createdAt: timestamp.toDate(),
-      measurements: MeasurementModel.fromMap(data['measurements'] ?? {}),
+      createdAt: (data['createdAt'] is Timestamp)
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
+      measurements: MeasurementModel.fromMap(
+        Map<String, dynamic>.from(data['measurements'] ?? {}),
+      ),
     );
   }
 
@@ -108,6 +117,7 @@ class ProductModel {
       'title': title,
       'description': description,
       'price': price,
+      'originalPrice': originalPrice,
       'category': category,
       'condition': condition,
       'images': images,

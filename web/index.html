@@ -1,46 +1,105 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SIRRAH",
+    "url": "https://sirrah.pk",
+    "logo": "https://sirrah.pk/favicon.png",
+    "description": "Curated 10/10 pre-loved & archival winter outerwear, knits, and accessories in Pakistan.",
+    "sameAs": [
+      "https://www.instagram.com/sirrahhofficial/",
+      "https://www.tiktok.com/@sirrahofficial",
+      "https://www.pinterest.com/sirrahhofficial/",
+      "https://x.com/sirrahhofficial"
+    ]
+  }
+  </script>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <title>SIRRAH — Curated 1-of-1 Archive</title>
+  <meta name="description" content="SIRRAH curates 10/10 handpicked pre-loved & archival winter outerwear, knits, and accessories. Every piece is 1-of-1. Cash on Delivery across Pakistan.">
 
-  <!-- iOS meta tags & icons -->
+  <!-- WhatsApp, Instagram, Facebook & iMessage Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sirrah.pk/">
+  <meta property="og:title" content="SIRRAH — Curated 1-of-1 Archive">
+  <meta property="og:description" content="10/10 handpicked winter outerwear, knits & accessories. Zero restocks. Cash on Delivery across Pakistan.">
+  <meta property="og:image" content="https://res.cloudinary.com/h22bqxiq/image/upload/w_1200,q_auto,f_jpg/v1795803338/front_banner.png">
+
+  <!-- X / Twitter Link Preview -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SIRRAH — Curated 1-of-1 Archive">
+  <meta name="twitter:description" content="10/10 handpicked winter outerwear, knits & accessories. Cash on Delivery across Pakistan.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/h22bqxiq/image/upload/w_1200,q_auto,f_jpg/v1795803338/front_banner.png">
+
+  <!-- iOS & Mobile Home Screen Icon -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="sirrah">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="SIRRAH">
+  <link rel="apple-touch-icon" href="favicon.png">
 
-  <!-- Favicon -->
+  <!-- Browser Tab Icon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>sirrah</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #ffffff;
+    }
+    #sirrah-loader {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.35s ease;
+    }
+    #sirrah-loader .brand {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 10px;
+      color: #000000;
+    }
+    #sirrah-loader .sub {
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #666666;
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <!-- Clean Luxury Splash Screen while site loads -->
+  <div id="sirrah-loader">
+    <div class="brand">SIRRAH</div>
+    <div class="sub">CURATED 1-OF-1 ARCHIVE</div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    function hideSirrahLoader() {
+      const loader = document.getElementById('sirrah-loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.remove(), 350);
+      }
+    }
+    window.addEventListener('flutter-first-frame', hideSirrahLoader);
+    setTimeout(hideSirrahLoader, 8000);
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

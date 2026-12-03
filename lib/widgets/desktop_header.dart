@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/store_provider.dart';
 
-class DesktopHeader extends StatelessWidget {
+class DesktopHeader extends ConsumerWidget {
   final String activeView;
   final bool isScrolled;
   final ValueChanged<String> onViewChanged;
@@ -15,13 +17,16 @@ class DesktopHeader extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bagCount = ref.watch(bagProvider).length;
+    final wishlistCount = ref.watch(wishlistProvider).length;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         AnimatedContainer(
           duration: const Duration(milliseconds: 250),
-          height: isScrolled ? 0 : 38,
+          height: isScrolled ? 0 : 36,
           curve: Curves.easeInOut,
           child: Container(
             width: double.infinity,
@@ -30,7 +35,7 @@ class DesktopHeader extends StatelessWidget {
                 ? const SizedBox()
                 : const Center(
                     child: Text(
-                      'FREE DELIVERY ON ALL ARTIFACTS OVER PKR 5000.',
+                      'PKR 250 NATIONWIDE COD • FREE DELIVERY OVER PKR 5000.',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 10,
@@ -42,88 +47,165 @@ class DesktopHeader extends StatelessWidget {
           ),
         ),
         AnimatedContainer(
-          duration: Duration(milliseconds: 250),
+          duration: const Duration(milliseconds: 250),
           curve: Curves.easeInOut,
           margin: isScrolled
               ? EdgeInsets.zero
-              : const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+              : const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 18),
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
             boxShadow: isScrolled
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 10,
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
                   ]
                 : [],
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              InkWell(
-                onTap: () =>
-                    onViewChanged(activeView == 'menu' ? 'home' : 'menu'),
-                child: Text(
-                  activeView == 'menu' ? 'CLOSE' : 'MENU',
-                  style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(fontSize: 12, letterSpacing: 1.5),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: () => onViewChanged(
+                        activeView == 'menu' ? 'home' : 'menu',
+                      ),
+                      child: Text(
+                        activeView == 'menu' ? 'CLOSE' : 'MENU',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontSize: 12,
+                              letterSpacing: 1.5,
+                            ),
+                      ),
+                    ),
+                    const SizedBox(width: 24),
+                    InkWell(
+                      onTap: () => onViewChanged(
+                        activeView == 'journal' ? 'home' : 'journal',
+                      ),
+                      child: Text(
+                        'JOURNAL',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontSize: 12,
+                              letterSpacing: 1.5,
+                              decoration: activeView == 'journal'
+                                  ? TextDecoration.underline
+                                  : TextDecoration.none,
+                            ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               InkWell(
                 onTap: () => onCategoryChanged('all'),
-                child: Text(
-                  'SIRRAH',
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: isScrolled ? 28 : 34,
-                    letterSpacing: 8,
-                    fontWeight: FontWeight.w800,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 4),
+                  child: Text(
+                    'SIRRAH',
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                          fontSize: isScrolled ? 25 : 29,
+                          letterSpacing: 5,
+                          fontWeight: FontWeight.w800,
+                        ),
                   ),
                 ),
               ),
-              Row(
-                children: [
-                  const Icon(
-                    Icons.person_outline,
-                    color: Colors.black,
-                    size: 22,
-                  ),
-                  const SizedBox(width: 25),
-
-                  IconButton(
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    onPressed: () => onViewChanged(
-                      activeView == 'search' ? 'home' : 'search',
+              Align(
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _HeaderIcon(
+                      icon: Icons.person_outline,
+                      onTap: () => onViewChanged('user'),
                     ),
-                    icon: Icon(
-                      activeView == 'search'
+                    const SizedBox(width: 22),
+                    _HeaderIcon(
+                      icon: activeView == 'search'
                           ? Icons.close
                           : Icons.search_outlined,
-                      color: Colors.black,
-                      size: 22,
+                      onTap: () => onViewChanged(
+                        activeView == 'search' ? 'home' : 'search',
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 25),
-                  const Icon(
-                    Icons.shopping_bag_outlined,
-                    color: Colors.black,
-                    size: 22,
-                  ),
-                  const SizedBox(width: 25),
-                  const Icon(
-                    Icons.favorite_border_outlined,
-                    color: Colors.black,
-                    size: 22,
-                  ),
-                ],
+                    const SizedBox(width: 22),
+                    _HeaderIcon(
+                      icon: activeView == 'cart'
+                          ? Icons.shopping_bag
+                          : Icons.shopping_bag_outlined,
+                      badgeCount: bagCount,
+                      onTap: () => onViewChanged(
+                        activeView == 'cart' ? 'home' : 'cart',
+                      ),
+                    ),
+                    const SizedBox(width: 22),
+                    _HeaderIcon(
+                      icon: activeView == 'favorites'
+                          ? Icons.favorite
+                          : Icons.favorite_border_outlined,
+                      badgeCount: wishlistCount,
+                      onTap: () => onViewChanged(
+                        activeView == 'favorites' ? 'home' : 'favorites',
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class _HeaderIcon extends StatelessWidget {
+  final IconData icon;
+  final int badgeCount;
+  final VoidCallback onTap;
+
+  const _HeaderIcon({
+    required this.icon,
+    this.badgeCount = 0,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Icon(icon, color: Colors.black, size: 22),
+          if (badgeCount > 0)
+            Positioned(
+              right: -7,
+              top: -5,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                color: Colors.black,
+                child: Text(
+                  '$badgeCount',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
