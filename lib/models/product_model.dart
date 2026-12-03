@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-// 1. NESTED MEASUREMENTS MODEL
 class MeasurementModel {
   final int chest;
   final int length;
@@ -26,7 +25,6 @@ class MeasurementModel {
     this.depth = 0,
   });
 
-  // Convert Firestore nested Map to Dart Object safely
   factory MeasurementModel.fromMap(Map<String, dynamic> map) {
     return MeasurementModel(
       chest: map['chest'] ?? 0,
@@ -42,7 +40,6 @@ class MeasurementModel {
     );
   }
 
-  // Convert Object back to Map for Database Writes
   Map<String, dynamic> toMap() {
     return {
       'chest': chest,
@@ -59,7 +56,6 @@ class MeasurementModel {
   }
 }
 
-// 2. MASTER PRODUCT MODEL
 class ProductModel {
   final String id;
   final String title;
@@ -85,11 +81,9 @@ class ProductModel {
     required this.measurements,
   });
 
-  // factory deserialization to parse Firestore documents flawlessly
   factory ProductModel.fromFirestore(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>;
     
-    // Safely parse Firestore Timestamp to native Dart DateTime
     final Timestamp timestamp = data['createdAt'] as Timestamp;
     
     return ProductModel(
@@ -106,7 +100,6 @@ class ProductModel {
     );
   }
 
-  // serialization mapping to push records into Firebase
   Map<String, dynamic> toFirestore() {
     return {
       'title': title,
